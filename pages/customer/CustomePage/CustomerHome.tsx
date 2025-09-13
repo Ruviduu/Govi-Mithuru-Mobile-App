@@ -10,97 +10,96 @@ export default function CustomerHome() {
   const [searchText, setSearchText] = useState("");
   const [products, setProducts] = useState<Product[]>([]);
 
-
-
   useEffect(() => {
     const fetchProducts = async () => {
-      console.log("Working");
-
       const products = await getAllProduct();
       setProducts(products?.items ?? []);
-
     };
 
     fetchProducts();
-  }, [])
-  return (
-    <>
-      <View style={{ flex: 1, margin: 10 }}>
-        <SafeAreaView>
-          <View style={styles.cusHeader}>
-            <View>
-              <Text style={styles.customGreeting}>Welcome Back ✌</Text>
-              <Text style={styles.customerName}>Ruvindu Dulmi...</Text>
-            </View>
-            <View>
-              <Image style={styles.customProfilepick} source={require('../../../assets/icon/admin.png')} />
-            </View>
-          </View>
-          <View style={styles.cusSearchBar}>
-            <View style={styles.container}>
-              <Feather name="search" size={20} color="#888" style={styles.icon} />
-              <TextInput
-                style={styles.input}
-                placeholder="Search..."
-                value={searchText}
-                onChangeText={setSearchText}
-                placeholderTextColor="#888"
-              />
-            </View>
-            <View style={styles.customSearchIcon}>
-              <Feather name="menu" size={25} color="#888" />
-            </View>
-          </View>
-          <View style={{ marginTop: 15 }}>
-            <Image style={{ width: '100%', height: 190 }} source={require('../../../assets/adds.png')} />
-          </View>
-          <View>
-            <View style={styles.categoriesMainWrapper}>
-              <Text>Categories</Text>
-              <Text>View All</Text>
-            </View>
-            <View>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false} // hide scrollbar
-                contentContainerStyle={styles.scrollContent}
-              >
-                <Catagories nameOfCategories="Fruits" />
-                <Catagories nameOfCategories="Veggies" />
-                <Catagories nameOfCategories="Meat" />
-                <Catagories nameOfCategories="Snacks" />
-                <Catagories nameOfCategories="Drinks" />
-                <Catagories nameOfCategories="Bakery" />
-              </ScrollView>
-            </View>
-          </View>
-          <View style={{ marginTop: 10 }}>
-            <View style={styles.categoriesMainWrapper}>
-              <Text>Today Price Of Product</Text>
-              <Text>View All</Text>
-            </View>
-            <View>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.scrollContent}
-              >
-                {products.map((product) => (
-                  <Foods
-                    key={product.productID}
-                    productName={product.productName}
-                    productPrice={product.productPrice}
-                    productImage={product.placeImageData}
-                  />
-                ))}
-              </ScrollView>
+  }, []);
 
-            </View>
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ padding: 10, paddingBottom:70 }}
+      >
+        {/* Header */}
+        <View style={styles.cusHeader}>
+          <View>
+            <Text style={styles.customGreeting}>Welcome Back ✌</Text>
+            <Text style={styles.customerName}>Ruvindu Dulmi...</Text>
           </View>
-        </SafeAreaView>
-      </View>
-    </>
-  )
+          <Image style={styles.customProfilepick} source={require('../../../assets/icon/admin.png')} />
+        </View>
+
+        {/* Search Bar */}
+        <View style={styles.cusSearchBar}>
+          <View style={styles.container}>
+            <Feather name="search" size={20} color="#888" style={styles.icon} />
+            <TextInput
+              style={styles.input}
+              placeholder="Search..."
+              value={searchText}
+              onChangeText={setSearchText}
+              placeholderTextColor="#888"
+            />
+          </View>
+          <View style={styles.customSearchIcon}>
+            <Feather name="menu" size={25} color="#888" />
+          </View>
+        </View>
+
+        {/* Banner */}
+        <View style={{ marginTop: 15 }}>
+          <Image style={{ width: '100%', height: 190, borderRadius: 12 }} source={require('../../../assets/adds.png')} />
+        </View>
+
+        {/* Categories */}
+        <View style={{ marginTop: 20 }}>
+          <View style={styles.categoriesMainWrapper}>
+            <Text style={styles.sectionTitle}>Categories</Text>
+            <Text style={styles.viewAll}>View All</Text>
+          </View>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.scrollContent}
+          >
+            <Catagories nameOfCategories="Fruits" />
+            <Catagories nameOfCategories="Veggies" />
+            <Catagories nameOfCategories="Meat" />
+            <Catagories nameOfCategories="Snacks" />
+            <Catagories nameOfCategories="Drinks" />
+            <Catagories nameOfCategories="Bakery" />
+          </ScrollView>
+        </View>
+
+        {/* Products */}
+        <View style={{ marginTop: 20,paddingBottom:30 }}>
+          <View style={styles.categoriesMainWrapper}>
+            <Text style={styles.sectionTitle}>Today Price Of Product</Text>
+            <Text style={styles.viewAll}>View All</Text>
+          </View>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.scrollContent}
+          >
+            {products.map((product) => (
+              <Foods
+                key={product.productID}
+                productName={product.productName}
+                productPrice={product.productPrice}
+                productImage={product.placeImageData}
+              />
+            ))}
+          </ScrollView>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -116,7 +115,7 @@ const styles = StyleSheet.create({
     height: 50,
     borderWidth: 2,
     borderColor: "green",
-    borderRadius: 1000, // big number works for percentage to force circle
+    borderRadius: 1000,
   },
   cusHeader: {
     flexDirection: "row",
@@ -162,11 +161,22 @@ const styles = StyleSheet.create({
   },
   categoriesMainWrapper: {
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    alignItems: "center",
+    marginBottom: 10,
   },
   scrollContent: {
     paddingHorizontal: 2,
     gap: 10
   },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+    color: "#2c3e50",
+  },
+  viewAll: {
+    fontSize: 14,
+    color: "#27ae60",
+    fontWeight: "500"
+  }
 });
-

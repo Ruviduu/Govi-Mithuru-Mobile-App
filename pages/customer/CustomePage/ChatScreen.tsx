@@ -1,90 +1,157 @@
-import React from "react";
-import { FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-
-interface Mail {
-    id: string;
-    sender: string;
-    subject: string;
-    snippet: string;
-    time: string;
-}
-
-const mails: Mail[] = [
-    {
-        id: "1",
-        sender: "Google",
-        subject: "Welcome to Gmail",
-        snippet: "Thank you for creating a Google account.",
-        time: "09:30 AM",
-    },
-    {
-        id: "2",
-        sender: "Facebook",
-        subject: "New Login Alert",
-        snippet: "We noticed a new login to your account.",
-        time: "Yesterday",
-    },
-    {
-        id: "3",
-        sender: "Amazon",
-        subject: "Your Order has been Shipped",
-        snippet: "Your package is on the way.",
-        time: "2 days ago",
-    },
-];
+import { getAllMessages, Message } from "@/service/userService/UserMessageService";
+import { Feather } from "@expo/vector-icons";
+import React, { useEffect, useState } from "react";
+import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function MailInbox() {
-    const renderItem = ({ item }: { item: Mail }) => (
-        <TouchableOpacity style={styles.mailItem}>
+    const [messages, setMessages] = useState<Message[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchMessages = async () => {
+            setLoading(true);
+            const data = await getAllMessages();
+            setMessages(data);
+            setLoading(false);
+        };
+        fetchMessages();
+    }, []);
+
+    const renderItem = ({ item }: { item: Message }) => (
+        <TouchableOpacity style={styles.mailItem} activeOpacity={0.7}>
             <View style={styles.avatar}>
-                <Text style={styles.avatarText}>{item.sender[0]}</Text>
+                <Text style={styles.avatarText}>{item.messageSubject[0]}</Text>
             </View>
             <View style={styles.mailContent}>
                 <View style={styles.mailHeader}>
-                    <Text style={styles.sender}>{item.sender}</Text>
-                    <Text style={styles.time}>{item.time}</Text>
+                    <Text style={styles.sender}>{item.messageSubject}</Text>
+                    <Text style={styles.time}>{item.messageDate}</Text>
                 </View>
-                <Text style={styles.subject}>{item.subject}</Text>
-                <Text style={styles.snippet}>{item.snippet}</Text>
+                <Text style={styles.subject}>{item.messageBody}</Text>
             </View>
         </TouchableOpacity>
     );
 
+    if (loading) {
+        return (
+            <View style={styles.loaderContainer}>
+                <ActivityIndicator size="large" color="#4CAF50" />
+                <Text style={styles.loadingText}>Loading messages...</Text>
+            </View>
+        );
+    }
+
     return (
-        <>
-                <View style={styles.container}>
-                    <FlatList
-                        data={mails}
-                        renderItem={renderItem}
-                        keyExtractor={(item) => item.id}
-                    />
-                </View>
-        </>
+        <View style={styles.container}>
+            {/* 🔥 HEADER SECTION */}
+            <View style={styles.header}>
+                <Text style={styles.headerTitle}>Inbox</Text>
+                <TouchableOpacity>
+                    <Feather name="search" size={22} color="#333" />
+                </TouchableOpacity>
+            </View>
+
+            {/* MESSAGES LIST */}
+            {messages.length > 0 ? (
+                <FlatList
+                    data={messages}
+                    renderItem={renderItem}
+                    keyExtractor={(item) => item.messageID.toString()}
+                    contentContainerStyle={{ paddingBottom: 20 }}
+                    showsVerticalScrollIndicator={false}
+                />
+            ) : (
+                <Text style={styles.noMessages}>No messages found</Text>
+            )}
+        </View>
     );
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: "white", padding: 10 ,marginTop:50},
+    container: {
+        flex: 1,
+        backgroundColor: "#f8f9fa",
+        paddingHorizontal: 12,
+        paddingTop: 50,
+    },
+    header: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginBottom: 12,
+        paddingVertical: 10,
+    },
+    headerTitle: {
+        fontSize: 22,
+        fontWeight: "bold",
+        color: "#222",
+    },
+    loaderContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    loadingText: {
+        marginTop: 10,
+        fontSize: 16,
+        color: "#666",
+    },
+    noMessages: {
+        textAlign: "center",
+        marginTop: 20,
+        fontSize: 16,
+        color: "#999",
+    },
     mailItem: {
         flexDirection: "row",
-        paddingVertical: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: "#eee",
+        backgroundColor: "#fff",
+        borderRadius: 12,
+        paddingVertical: 12,
+        paddingHorizontal: 15,
+        marginVertical: 6,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+        elevation: 2,
     },
     avatar: {
         width: 45,
         height: 45,
-        borderRadius: 25,
+        borderRadius: 22,
         backgroundColor: "#4CAF50",
         justifyContent: "center",
         alignItems: "center",
-        marginRight: 10,
+        marginRight: 12,
     },
-    avatarText: { color: "white", fontWeight: "bold", fontSize: 18 },
-    mailContent: { flex: 1 },
-    mailHeader: { flexDirection: "row", justifyContent: "space-between" },
-    sender: { fontWeight: "bold", fontSize: 16 },
-    time: { color: "gray", fontSize: 12 },
-    subject: { fontSize: 14, marginTop: 2 },
-    snippet: { fontSize: 12, color: "gray", marginTop: 1 },
+    avatarText: {
+        color: "white",
+        fontWeight: "700",
+        fontSize: 18,
+    },
+    mailContent: {
+        flex: 1,
+        justifyContent: "center",
+    },
+    mailHeader: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginBottom: 2,
+    },
+    sender: {
+        fontWeight: "600",
+        fontSize: 16,
+        color: "#222",
+    },
+    time: {
+        fontSize: 12,
+        color: "#888",
+    },
+    subject: {
+        fontSize: 14,
+        color: "#555",
+        marginTop: 2,
+        lineHeight: 18,
+    },
 });

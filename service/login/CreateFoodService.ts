@@ -49,13 +49,8 @@ export const addNewProduct = async (
         console.log("Response:", response.data);
         return response.data;
     } catch (error: unknown) {
-        if (axios.isAxiosError(error)) {
-            const axiosError = error as AxiosError<any>;
-            console.error("Add Product API error:", axiosError.response?.data);
-            return "Add failed";
-        }
-        console.error("Unexpected error:", error);
-        return "Unexpected error occurred";
+        //TODO: Better error handling
+        return 'null';
     }
 };
 
@@ -113,11 +108,6 @@ export const updateProduct = async (
         console.log("Response:", response.data);
         return response.data;
     } catch (error: unknown) {
-        if (axios.isAxiosError(error)) {
-            console.error("Update API error:", error.response?.data);
-            return "Update failed";
-        }
-        console.error("Unexpected error:", error);
         return "Unexpected error occurred";
     }
 };
@@ -134,11 +124,6 @@ export const deleteProduct = async (id: number): Promise<string> => {
         console.log("Delete Response:", response.data);
         return response.data.items; // or response.data depending on your backend
     } catch (error: unknown) {
-        if (axios.isAxiosError(error)) {
-            console.error("Delete API error:", error.response?.data);
-            return "Delete failed";
-        }
-        console.error("Unexpected error:", error);
         return "Unexpected error occurred";
     }
 };

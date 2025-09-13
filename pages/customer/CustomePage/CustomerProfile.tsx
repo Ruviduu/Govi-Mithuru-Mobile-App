@@ -15,9 +15,9 @@ import {
 
 export default function CustomerProfile() {
     const [avatar, setAvatar] = useState<string | null>(null);
-    const [fullName, setFullName] = useState("Sandeepa Nipun");
-    const [username, setUsername] = useState("sandeepa");
-    const [email, setEmail] = useState("sandeepa@example.com");
+    const [fullName, setFullName] = useState("Ruvindu Dulmina"); // ✅ Changed Name
+    const [username, setUsername] = useState("ruvindu"); // ✅ Updated username to match
+    const [email, setEmail] = useState("ruvindu@example.com"); // ✅ Updated email to match
     const [phone, setPhone] = useState("+94 7X XXX XXXX");
     const [darkMode, setDarkMode] = useState(false);
     const [push, setPush] = useState(true);
@@ -45,161 +45,160 @@ export default function CustomerProfile() {
     };
 
     const onSave = () => {
-        // TODO: call your API here
         Alert.alert("Saved", "Your profile has been updated.");
     };
+
     return (
-        <>
-            <View style={styles.screen}>
-                <ScrollView contentContainerStyle={styles.scroll}>
-                    {/* Header Card */}
-                    <View style={styles.headerCard}>
-                        <Pressable onPress={pickImage} style={styles.avatarWrap}>
-                            <Image
-                                source={{
-                                    uri:
-                                        avatar ||
-                                        "https://i.pravatar.cc/300?img=12",
-                                }}
-                                style={styles.avatar}
-                            />
-                            <View style={styles.camBadge}>
-                                <Feather name="camera" size={16} color="#fff" />
-                            </View>
-                        </Pressable>
+        <View style={styles.screen}>
+            <ScrollView contentContainerStyle={styles.scroll}>
+                {/* Header Card */}
+                <View style={styles.headerCard}>
+                    <Pressable onPress={pickImage} style={styles.avatarWrap}>
+                        <Image
+                            source={{
+                                uri: avatar || "https://i.pravatar.cc/300?img=12",
+                            }}
+                            style={styles.avatar}
+                        />
+                        <View style={styles.camBadge}>
+                            <Feather name="camera" size={16} color="#fff" />
+                        </View>
+                    </Pressable>
 
-                        <Text style={styles.name}>{fullName}</Text>
-                        <Text style={styles.username}>@{username}</Text>
+                    <Text style={styles.name}>{fullName}</Text>
+                    <Text style={styles.username}>@{username}</Text>
 
-                        <View style={styles.quickRow}>
-                            <View style={styles.quickItem}>
-                                <Feather name="user" size={18} />
-                                <Text style={styles.quickText}>Profile</Text>
-                            </View>
-                            <View style={styles.divider} />
-                            <View style={styles.quickItem}>
-                                <Feather name="shield" size={18} />
-                                <Text style={styles.quickText}>Security</Text>
-                            </View>
-                            <View style={styles.divider} />
-                            <View style={styles.quickItem}>
-                                <Feather name="bell" size={18} />
-                                <Text style={styles.quickText}>Alerts</Text>
-                            </View>
+                    <View style={styles.quickRow}>
+                        <View style={styles.quickItem}>
+                            <Feather name="user" size={18} />
+                            <Text style={styles.quickText}>Profile</Text>
+                        </View>
+                        <View style={styles.divider} />
+                        <View style={styles.quickItem}>
+                            <Feather name="shield" size={18} />
+                            <Text style={styles.quickText}>Security</Text>
+                        </View>
+                        <View style={styles.divider} />
+                        <View style={styles.quickItem}>
+                            <Feather name="bell" size={18} />
+                            <Text style={styles.quickText}>Alerts</Text>
                         </View>
                     </View>
+                </View>
 
-                    {/* Info Card */}
-                    <View style={styles.card}>
-                        <Text style={styles.cardTitle}>Personal Info</Text>
+                {/* Info Card */}
+                <View style={styles.card}>
+                    <Text style={styles.cardTitle}>Personal Info</Text>
 
-                        <View style={styles.inputRow}>
-                            <Feather name="user" size={18} style={styles.inputIcon} />
-                            <TextInput
-                                value={fullName}
-                                onChangeText={setFullName}
-                                placeholder="Full name"
-                                style={styles.input}
-                            />
-                        </View>
-
-                        <View style={styles.inputRow}>
-                            <Feather name="at-sign" size={18} style={styles.inputIcon} />
-                            <TextInput
-                                value={username}
-                                onChangeText={setUsername}
-                                placeholder="Username"
-                                autoCapitalize="none"
-                                style={styles.input}
-                            />
-                        </View>
-
-                        <View style={styles.inputRow}>
-                            <Feather name="mail" size={18} style={styles.inputIcon} />
-                            <TextInput
-                                value={email}
-                                onChangeText={setEmail}
-                                placeholder="Email"
-                                keyboardType="email-address"
-                                autoCapitalize="none"
-                                style={styles.input}
-                            />
-                        </View>
-
-                        <View style={styles.inputRow}>
-                            <Feather name="phone" size={18} style={styles.inputIcon} />
-                            <TextInput
-                                value={phone}
-                                onChangeText={setPhone}
-                                placeholder="Phone"
-                                keyboardType="phone-pad"
-                                style={styles.input}
-                            />
-                        </View>
+                    <View style={styles.inputRow}>
+                        <Feather name="user" size={18} style={styles.inputIcon} />
+                        <TextInput
+                            value={fullName}
+                            onChangeText={setFullName}
+                            placeholder="Full name"
+                            style={styles.input}
+                        />
                     </View>
 
-                    {/* Preferences */}
-                    <View style={styles.card}>
-                        <Text style={styles.cardTitle}>Preferences</Text>
-
-                        <View style={styles.toggleRow}>
-                            <View style={styles.toggleLeft}>
-                                <MaterialIcons name="dark-mode" size={20} />
-                                <View>
-                                    <Text style={styles.toggleTitle}>Dark Mode</Text>
-                                    <Text style={styles.toggleHint}>Use dark theme across the app</Text>
-                                </View>
-                            </View>
-                            <Switch value={darkMode} onValueChange={setDarkMode} />
-                        </View>
-
-                        <View style={styles.separator} />
-
-                        <View style={styles.toggleRow}>
-                            <View style={styles.toggleLeft}>
-                                <Feather name="bell" size={20} />
-                                <View>
-                                    <Text style={styles.toggleTitle}>Push Notifications</Text>
-                                    <Text style={styles.toggleHint}>Promotions & updates</Text>
-                                </View>
-                            </View>
-                            <Switch value={push} onValueChange={setPush} />
-                        </View>
-
-                        <View style={styles.separator} />
-
-                        <View style={styles.toggleRow}>
-                            <View style={styles.toggleLeft}>
-                                <Feather name="map-pin" size={20} />
-                                <View>
-                                    <Text style={styles.toggleTitle}>Location Services</Text>
-                                    <Text style={styles.toggleHint}>Improve local recommendations</Text>
-                                </View>
-                            </View>
-                            <Switch value={location} onValueChange={setLocation} />
-                        </View>
+                    <View style={styles.inputRow}>
+                        <Feather name="at-sign" size={18} style={styles.inputIcon} />
+                        <TextInput
+                            value={username}
+                            onChangeText={setUsername}
+                            placeholder="Username"
+                            autoCapitalize="none"
+                            style={styles.input}
+                        />
                     </View>
-                    {/* Actions */}
-                    <View style={styles.actionsRow}>
-                        <Pressable style={[styles.actionBtn, styles.outlineBtn]} onPress={() => Alert.alert("Logged out")}>
-                            <Feather name="log-out" size={16} />
-                            <Text style={styles.actionText}>Log out</Text>
-                        </Pressable>
-                        <Pressable style={styles.actionBtn} onPress={onSave}>
-                            <Feather name="save" size={16} color="#fff" />
-                            <Text style={[styles.actionText, { color: "#fff" }]}>Save changes</Text>
-                        </Pressable>
+
+                    <View style={styles.inputRow}>
+                        <Feather name="mail" size={18} style={styles.inputIcon} />
+                        <TextInput
+                            value={email}
+                            onChangeText={setEmail}
+                            placeholder="Email"
+                            keyboardType="email-address"
+                            autoCapitalize="none"
+                            style={styles.input}
+                        />
                     </View>
-                    <View style={{ height: 100 }} />
-                </ScrollView>
-            </View>
-        </>
-    )
+
+                    <View style={styles.inputRow}>
+                        <Feather name="phone" size={18} style={styles.inputIcon} />
+                        <TextInput
+                            value={phone}
+                            onChangeText={setPhone}
+                            placeholder="Phone"
+                            keyboardType="phone-pad"
+                            style={styles.input}
+                        />
+                    </View>
+                </View>
+
+                {/* Preferences */}
+                <View style={styles.card}>
+                    <Text style={styles.cardTitle}>Preferences</Text>
+
+                    <View style={styles.toggleRow}>
+                        <View style={styles.toggleLeft}>
+                            <MaterialIcons name="dark-mode" size={20} />
+                            <View>
+                                <Text style={styles.toggleTitle}>Dark Mode</Text>
+                                <Text style={styles.toggleHint}>Use dark theme across the app</Text>
+                            </View>
+                        </View>
+                        <Switch value={darkMode} onValueChange={setDarkMode} />
+                    </View>
+
+                    <View style={styles.separator} />
+
+                    <View style={styles.toggleRow}>
+                        <View style={styles.toggleLeft}>
+                            <Feather name="bell" size={20} />
+                            <View>
+                                <Text style={styles.toggleTitle}>Push Notifications</Text>
+                                <Text style={styles.toggleHint}>Promotions & updates</Text>
+                            </View>
+                        </View>
+                        <Switch value={push} onValueChange={setPush} />
+                    </View>
+
+                    <View style={styles.separator} />
+
+                    <View style={styles.toggleRow}>
+                        <View style={styles.toggleLeft}>
+                            <Feather name="map-pin" size={20} />
+                            <View>
+                                <Text style={styles.toggleTitle}>Location Services</Text>
+                                <Text style={styles.toggleHint}>Improve local recommendations</Text>
+                            </View>
+                        </View>
+                        <Switch value={location} onValueChange={setLocation} />
+                    </View>
+                </View>
+
+                {/* Actions */}
+                <View style={styles.actionsRow}>
+                    <Pressable style={[styles.actionBtn, styles.outlineBtn]} onPress={() => Alert.alert("Logged out")}>
+                        <Feather name="log-out" size={16} />
+                        <Text style={styles.actionText}>Log out</Text>
+                    </Pressable>
+                    <Pressable style={styles.actionBtn} onPress={onSave}>
+                        <Feather name="save" size={16} color="#fff" />
+                        <Text style={[styles.actionText, { color: "#fff" }]}>Save changes</Text>
+                    </Pressable>
+                </View>
+                <View style={{ height: 100 }} />
+            </ScrollView>
+        </View>
+    );
 }
+
 const CARD_BG = "#ffffff";
 const SOFT = "#f2f4f7";
 const TEXT = "#1f2937";
 const MUTED = "#6b7280";
+
 const styles = StyleSheet.create({
     screen: { flex: 1, backgroundColor: SOFT },
     scroll: { padding: 16 },
@@ -235,7 +234,6 @@ const styles = StyleSheet.create({
     },
     name: { fontSize: 20, fontWeight: "700", color: TEXT, marginTop: 12 },
     username: { color: MUTED, marginTop: 2, marginBottom: 14 },
-
     quickRow: {
         marginTop: 8,
         flexDirection: "row",
@@ -252,7 +250,6 @@ const styles = StyleSheet.create({
         borderRadius: 12,
     },
     divider: { width: 1, height: 18, backgroundColor: "#e5e7eb" },
-
     card: {
         backgroundColor: CARD_BG,
         borderRadius: 20,
@@ -265,7 +262,6 @@ const styles = StyleSheet.create({
         marginBottom: 14,
     },
     cardTitle: { fontSize: 16, fontWeight: "700", color: TEXT, marginBottom: 10 },
-
     inputRow: {
         flexDirection: "row",
         alignItems: "center",
@@ -279,7 +275,6 @@ const styles = StyleSheet.create({
     },
     inputIcon: { marginRight: 8, color: MUTED },
     input: { flex: 1, fontSize: 15, color: TEXT },
-
     toggleRow: {
         paddingVertical: 8,
         flexDirection: "row",
@@ -290,7 +285,6 @@ const styles = StyleSheet.create({
     toggleTitle: { fontSize: 15, fontWeight: "600", color: TEXT },
     toggleHint: { fontSize: 12, color: MUTED, marginTop: 2 },
     separator: { height: 1, backgroundColor: "#e5e7eb", marginVertical: 8 },
-
     actionsRow: { flexDirection: "row", gap: 12, marginTop: 6 },
     actionBtn: {
         flex: 1,
@@ -310,8 +304,8 @@ const styles = StyleSheet.create({
     actionText: { fontWeight: "700", color: "#111827" },
     quickText: {
         fontSize: 15,
-        fontWeight: 'bold',
-        color: 'black',
+        fontWeight: "bold",
+        color: "black",
         marginVertical: 8,
     },
 });

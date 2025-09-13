@@ -1,4 +1,4 @@
-const BASE_URL = "http://10.137.144.10:8082/api/com-test";
+const BASE_URL = "http://192.168.43.145:8082/api/com-test";
 
 export const API_ENDPOINTS = {
   LOGIN: `${BASE_URL}/login-user`,
@@ -11,5 +11,7 @@ export const API_ENDPOINTS = {
   DELETE_SINGLE_PRODUCT: `${BASE_URL}/delete-product`,
 
 
-  CREATE_MESSAGE:`${BASE_URL}/add-message`
+  CREATE_MESSAGE: `${BASE_URL}/add-message`,
+  GET_ALL_MESSAGE: `${BASE_URL}/view-message`,
+  DELETE_MESSAGE: `${BASE_URL}/delete-message`,
 };

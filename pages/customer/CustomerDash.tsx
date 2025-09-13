@@ -9,76 +9,65 @@ export default function CustomerDash() {
     const Tab = createBottomTabNavigator();
 
     function HomeScreen() {
-        return (
-            <CustomerHome />
-        );
+        return <CustomerHome />;
+    }
+
+    function PredictionScreen() {
+        return <PricePrediction />;
     }
 
     function ProfileScreen() {
-        return (
-            <>
-            <PricePrediction/>
-            </>
-        );
-    }
-
-    function SettingsScreen() {
-        return (
-            <CustomerProfile/>
-        );
+        return <CustomerProfile />;
     }
 
     function MailScreen() {
-        return (
-           <ChatScreen/>
-        );
+        return <ChatScreen />;
     }
 
     return (
-        <>
-            <Tab.Navigator
-                screenOptions={({ route }) => ({
-                    tabBarIcon: ({ color, size }) => {
-                        let iconName = "home-outline";
+        <Tab.Navigator
+            screenOptions={({ route }) => ({
+                tabBarShowLabel: true, // ✅ Always show labels
+                tabBarIcon: ({ color, size }) => {
+                    let iconName = "home-outline";
 
-                        if (route.name === "Home") iconName = "home-outline";
-                        else if (route.name === "Profile") iconName = "person-outline";
-                        else if (route.name === "Settings") iconName = "settings-outline";
-                        else if (route.name === "Mail") iconName = "mail-outline";
+                    if (route.name === "Home") iconName = "home-outline";
+                    else if (route.name === "Predict") iconName = "analytics-outline";
+                    else if (route.name === "Messages") iconName = "mail-outline";
+                    else if (route.name === "Profile") iconName = "person-outline";
 
-                        return <Icon name={iconName} size={size} color={color} />;
-                    },
-                    tabBarActiveTintColor: "black",
-                    tabBarInactiveTintColor: "gray",
-                    tabBarLabelStyle: {
-                        marginBottom: 5,
-                        textAlign: "center",
-                        fontSize: 12,
-                        padding: 5,
-                    },
-                    tabBarStyle: {
-                        backgroundColor: "#AAFF99",
-                        borderRadius: 20,
-                        height: 70,
-                        marginHorizontal: 20,
-                        marginBottom: 10,
-                        shadowColor: "#000",
-                        shadowOpacity: 0.1,
-                        shadowRadius: 10,
-                        elevation: 5,
-                        position: "absolute",
-                        bottom: 10,
-                        left: 10,
-                        right: 10,
-                    },
-                    headerShown: false,
-                })}
-            >
-                <Tab.Screen name="Home" component={HomeScreen} />
-                <Tab.Screen name="Predit" component={ProfileScreen} />
-                <Tab.Screen name="Mail" component={MailScreen} />
-                <Tab.Screen name="Settings" component={SettingsScreen} />
-            </Tab.Navigator>
-        </>
+                    return <Icon name={iconName} size={size} color={color} />;
+                },
+                tabBarActiveTintColor: "#000", // ✅ Dark text for visibility
+                tabBarInactiveTintColor: "#555",
+                tabBarLabelStyle: {
+                    marginBottom: 5,
+                    fontSize: 13,
+                    fontWeight: "600",
+                },
+                tabBarStyle: {
+                    backgroundColor: "#AAFF99",
+                    borderRadius: 20,
+                    height: 70,
+                    marginHorizontal: 20,
+                    marginBottom: 10,
+                    paddingBottom: 10, // ✅ Space for labels
+                    shadowColor: "#000",
+                    shadowOpacity: 0.1,
+                    shadowRadius: 10,
+                    elevation: 5,
+                    position: "absolute",
+                    bottom: 10,
+                    left: 10,
+                    right: 10,
+                },
+                headerShown: false, // ✅ Hide header
+            })}
+        >
+            <Tab.Screen name="Home" component={HomeScreen} />
+            <Tab.Screen name="Predict" component={PredictionScreen} />
+            <Tab.Screen name="Messages" component={MailScreen} />
+            <Tab.Screen name="Profile" component={ProfileScreen} />
+        </Tab.Navigator>
     );
 }

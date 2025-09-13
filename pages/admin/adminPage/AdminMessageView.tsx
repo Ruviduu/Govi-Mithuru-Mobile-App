@@ -1,5 +1,6 @@
-import { createMessage } from "@/service/login/MessageService";
-import React, { useState } from "react";
+import { createMessage, deleteMessage } from "@/service/login/MessageService";
+import { getAllMessages } from "@/service/userService/UserMessageService";
+import React, { useEffect, useState } from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -11,50 +12,58 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
 
+export interface Message {
+  messageID: number;
+  messageSubject: string;
+  messageBody: string;
+  messageDate: string;
+}
+
 export default function AdminMessageView() {
-  const [messages, setMessages] = useState([
-    { id: "1", user: "Admin", text: "Need help with product order" },
-    { id: "2", user: "Admin", text: "Can you update rice stock?" },
-    { id: "3", user: "Admin", text: "Price list request for vegetables" },
-  ]);
-
+  const [messages, setMessages] = useState<Message[]>([]);
   const [typeMessage, setTypeMessage] = useState("");
-  const [editId, setEditId] = useState<string | null>(null);
+  const [editId, setEditId] = useState<number | null>(null);
 
-  // handle send (create or update)
+  // Fetch messages from backend
+  useEffect(() => {
+    fetchMessages();
+  }, []);
+
+  const fetchMessages = async () => {
+    const data = await getAllMessages();
+    setMessages(data);
+  };
+
+  // Handle create or update
   const handleSend = async () => {
     if (typeMessage.trim() === "") return;
 
-    if (editId) {
-      // Update message
+    if (editId !== null) {
+      // Update local copy
       setMessages(
         messages.map((msg) =>
-          msg.id === editId ? { ...msg, text: typeMessage } : msg
+          msg.messageID === editId ? { ...msg, messageBody: typeMessage } : msg
         )
       );
+      // TODO: call updateMessage API here if exists
       setEditId(null);
       setTypeMessage("");
     } else {
       // Create new message
-      const newMessage = {
-        id: (messages.length + 1).toString(),
-        user: "Admin",
-        text: typeMessage,
-      };
-
-      setMessages([...messages, newMessage]);
-      await createMessage("", ""); // API call
+      await createMessage(typeMessage); // send to backend
       setTypeMessage("");
+      fetchMessages(); // refresh list from backend
     }
   };
 
-  // delete message
-  const handleDelete = (id: string) => {
-    setMessages(messages.filter((msg) => msg.id !== id));
+  // Delete message
+  const handleDelete = async (id: number) => {
+    await deleteMessage(id);
+    setMessages(messages.filter((msg) => msg.messageID !== id));
   };
 
-  // edit message
-  const handleEdit = (id: string, text: string) => {
+  // Edit message
+  const handleEdit = (id: number, text: string) => {
     setEditId(id);
     setTypeMessage(text);
   };
@@ -69,40 +78,41 @@ export default function AdminMessageView() {
       <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
         <Text style={styles.sectionTitle}>📩 Recent Messages</Text>
         {messages.map((msg) => (
-          <View key={msg.id} style={styles.messageCard}>
+          <View key={msg.messageID} style={styles.messageCard}>
             <Icon name="message-text" size={24} color="#2196F3" />
             <View style={{ flex: 1, marginLeft: 10 }}>
-              <Text style={styles.messageUser}>{msg.user}</Text>
-              <Text style={styles.messageText}>{msg.text}</Text>
+              <Text style={styles.messageUser}>{msg.messageSubject}</Text>
+              <Text style={styles.messageText}>{msg.messageBody}</Text>
             </View>
 
             {/* Edit & Delete buttons */}
             <TouchableOpacity
-              onPress={() => handleEdit(msg.id, msg.text)}
+              onPress={() => handleEdit(msg.messageID, msg.messageBody)}
               style={styles.iconButton}
             >
               <Icon name="pencil" size={20} color="#4CAF50" />
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={() => handleDelete(msg.id)}
+              onPress={() => handleDelete(msg.messageID)}
               style={styles.iconButton}
             >
               <Icon name="delete" size={20} color="#F44336" />
             </TouchableOpacity>
           </View>
         ))}
+
         {/* Input + Send */}
-      <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Type a message..."
-          value={typeMessage}
-          onChangeText={setTypeMessage}
-        />
-        <TouchableOpacity onPress={handleSend} style={styles.sendButton}>
-          <Icon name={editId ? "check" : "send"} size={22} color="white" />
-        </TouchableOpacity>
-      </View>
+        <View style={styles.inputContainer}>
+          <TextInput
+            style={styles.input}
+            placeholder="Type a message..."
+            value={typeMessage}
+            onChangeText={setTypeMessage}
+          />
+          <TouchableOpacity onPress={handleSend} style={styles.sendButton}>
+            <Icon name={editId !== null ? "check" : "send"} size={22} color="white" />
+          </TouchableOpacity>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -129,7 +139,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginBottom: 20,
   },
-
   inputContainer: {
     flexDirection: "row",
     alignItems: "center",

@@ -8,7 +8,7 @@ export default function WelcomView({ navigation }: any) {
       <SafeAreaView style={styles.mainWrapper}>
         <View style={{ flex: 1, justifyContent: 'space-between' }}>
           <View style={styles.imageCenter}>
-            <Image style={{ width: '80%', height: '70%' }} source={require('../../assets/Govi Mithuro.png')} />
+            <Image style={{ width: '80%', height: '75%' }} source={require('../../assets/Govi Mithuro.png')} />
             <Text style={styles.customText}>Your trusted friend for
               market prices & forecasts.</Text>
           </View>

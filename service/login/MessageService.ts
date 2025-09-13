@@ -7,7 +7,6 @@ export interface SimpleResponse {
 
 
 export const createMessage = async (
-    messageSubject: string,
     messageBody: string
 ): Promise<SimpleResponse> => {
     try {
@@ -15,7 +14,7 @@ export const createMessage = async (
             API_ENDPOINTS.CREATE_MESSAGE,
             {
                 messageSubject: 'ADMIN',
-                messageBody: 'This is a test message',
+                messageBody: messageBody,
             },
             {
                 headers: {
@@ -26,6 +25,29 @@ export const createMessage = async (
 
         return response.data;
     } catch (error: unknown) {
+        return {
+            message: "Unexpected error occurred",
+        };
+    }
+};
+
+export const deleteMessage = async (
+    messageId: number
+): Promise<SimpleResponse> => {
+    try {
+        const response = await axios.delete<SimpleResponse>(
+            API_ENDPOINTS.DELETE_MESSAGE,
+            {
+                params: { messageId }, // send as query parameter
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            }
+        );
+
+        return response.data;
+    } catch (error: unknown) {
+        console.error(error);
         return {
             message: "Unexpected error occurred",
         };

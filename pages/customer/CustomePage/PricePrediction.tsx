@@ -13,18 +13,18 @@ export default function PricePrediction() {
   const [predictedPrice, setPredictedPrice] = useState<number | null>(null);
 
   // 🔹 Make sure names match CSV exactly
-  const vegetables = ["Tomato Big(Nepali)", "Carrot", "Potato", "Cabbage"];
+  const vegetables = ["Tomato Big(Nepali)", "Potato Red", "Onion Dry (Indian)", "Cabbage"];
 
   const getPredictedPrice = async () => {
     console.log("Calling API...");
     if (!selectedVegetable) {
-      alert("කරුණාකර එළවළු වර්ගය තෝරන්න!");
+      alert("Please select a vegetable!");
       return;
     }
 
     try {
       const response = await axios.post(
-        "http://192.168.8.103:5000/predict",
+        "http://192.168.43.145:5000/predict",
         { commodity: selectedVegetable, date: selectedDate.toISOString().split('T')[0] },
       );
       console.log("API RESPONSE:", response.data);
@@ -38,7 +38,7 @@ export default function PricePrediction() {
   return (
     <ScrollView style={styles.container}>
       <SafeAreaView>
-        <Text style={styles.title}>🥦 එළවළු මිල අනාවැකි 🥬</Text>
+        <Text style={styles.title}>🥦 Vegetable Price Prediction 🥬</Text>
 
         {/* Date Picker */}
         <TouchableOpacity
@@ -77,15 +77,15 @@ export default function PricePrediction() {
 
         {/* Predict Button */}
         <TouchableOpacity style={styles.button} onPress={getPredictedPrice}>
-          <Text style={styles.buttonText}>🔮 මිල අනාවැකි කරන්න</Text>
+          <Text style={styles.buttonText}>🔮 Predict Price</Text>
         </TouchableOpacity>
 
         {/* Predicted Price Card */}
         {predictedPrice !== null && selectedVegetable && (
           <View style={styles.resultCard}>
-            <Text style={styles.resultTitle}>{selectedVegetable} සඳහා අනාවැකි මිල</Text>
+            <Text style={styles.resultTitle}>Predicted Price for {selectedVegetable}</Text>
             <Text style={styles.resultPrice}>Rs. {predictedPrice}/KG</Text>
-            <Text style={styles.resultDate}>දිනය: {selectedDate.toDateString()}</Text>
+            <Text style={styles.resultDate}>Date: {selectedDate.toDateString()}</Text>
           </View>
         )}
       </SafeAreaView>
